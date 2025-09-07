@@ -35,21 +35,26 @@ func main() {
 	lifegame.InitRandom()
 
 	for {
-
+		lifegame.Update()
 		cells := lifegame.GetCells()
 
-		for h := range cells {
-			for w := range cells[h] {
-
+		for y := range cells {
+			for x := range cells[y] {
 				color := black
-				if cells[h][w] {
+				if cells[y][x] {
 					color = white
 				}
 
-				display.SetPixel(int16((w*2)+0), int16((h*2)+0), color)
-				display.SetPixel(int16((w*2)+0), int16((h*2)+1), color)
-				display.SetPixel(int16((w*2)+1), int16((h*2)+0), color)
-				display.SetPixel(int16((w*2)+1), int16((h*2)+1), color)
+				display.SetPixel(int16(x), int16((y)), color)
+				display.SetPixel(int16(x), int16((y)), color)
+				display.SetPixel(int16(x), int16((y)), color)
+				display.SetPixel(int16(x), int16((y)), color)
+
+				// 粗めのドット
+				// display.SetPixel(int16((x*2)+0), int16((y*2)+0), color)
+				// display.SetPixel(int16((x*2)+0), int16((y*2)+1), color)
+				// display.SetPixel(int16((x*2)+1), int16((y*2)+0), color)
+				// display.SetPixel(int16((x*2)+1), int16((y*2)+1), color)
 			}
 		}
 		display.Display()
